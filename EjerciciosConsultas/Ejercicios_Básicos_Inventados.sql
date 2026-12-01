@@ -130,3 +130,55 @@ SELECT *
 FROM REGIONS
 WHERE (REGION_ID IN (1, 2, 3)) AND (REGION_NAME LIKE 'A%');
 
+
+--21. Lista todos los empleados ordenados alfabéticamente por su apellido (last_name) de forma ascendente y, en caso de empate, por su nombre (first_name)--
+SELECT *
+FROM EMPLOYEES
+ORDER BY LAST_NAME ASC, FIRST_NAME;
+
+
+--22. Muestra el nombre, apellido y salario de los empleados ordenados del salario más alto al más bajo (DESC)--
+SELECT
+    FIRST_NAME,
+    LAST_NAME,
+    SALARY
+FROM EMPLOYEES
+ORDER BY SALARY DESC;
+
+
+--23. Obtén los empleados del departamento 50 ordenados por fecha de contratación (hire_date) de la más antigua a la más reciente--
+SELECT *
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID = 50
+ORDER BY HIRE_DATE ASC;
+
+
+--24. Lista los empleados mostrando su last_name y commission_pct, ordenados por commission_pct de forma descendente colocando los valores nulos al final (NULLS LAST)--
+SELECT
+    LAST_NAME, 
+    COMMISSION_PCT
+FROM EMPLOYEES
+ORDER BY COMMISSION_PCT DESC NULLS LAST;
+
+
+--25. Calcula el salario medio, el salario máximo y el salario mínimo de toda la tabla EMPLOYEES usando funciones de agregado--
+
+
+
+--26. Muestra cuántos empleados hay en total en la tabla EMPLOYEES y cuántos de ellos tienen valor en commission_pct--
+
+
+
+--27. Calcula el salario medio (AVG(salary)) agrupado por department_id para cada departamento de EMPLOYEES--
+
+
+
+--28. Muestra cuántos empleados hay por cada puesto (job_id), ordenados de mayor a menor número de empleados--
+
+
+
+--29. Lista los department_id que tengan más de 5 empleados (GROUP BY y HAVING)--
+
+
+
+--30. Obtén los job_id cuyo salario promedio supere los 10000, mostrando el puesto y el salario promedio redondeado o directo--
