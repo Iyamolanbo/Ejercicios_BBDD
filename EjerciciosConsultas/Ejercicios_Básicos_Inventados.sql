@@ -162,19 +162,33 @@ ORDER BY COMMISSION_PCT DESC NULLS LAST;
 
 
 --25. Calcula el salario medio, el salario máximo y el salario mínimo de toda la tabla EMPLOYEES usando funciones de agregado--
-
+SELECT 
+    ROUND(AVG(SALARY), 2) AS "SALARIO MEDIO",   --Redondea la media con 2 decimales--
+    MAX(SALARY) AS "SALARIO MÁXIMO",
+    MIN(SALARY) AS "SALARIO MÍNIMO"
+FROM EMPLOYEES;
 
 
 --26. Muestra cuántos empleados hay en total en la tabla EMPLOYEES y cuántos de ellos tienen valor en commission_pct--
-
+SELECT 
+    COUNT(COMMISSION_PCT) AS "NUM EMPLEADOS CON COMISIÓN"
+FROM EMPLOYEES;
 
 
 --27. Calcula el salario medio (AVG(salary)) agrupado por department_id para cada departamento de EMPLOYEES--
-
+SELECT
+    ROUND(AVG(SALARY), 2) AS "SALARIO MEDIO / DEPARTAMENTO"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID;
 
 
 --28. Muestra cuántos empleados hay por cada puesto (job_id), ordenados de mayor a menor número de empleados--
-
+SELECT
+    COUNT(JOB_ID) AS "NÚMERO DE EMPLEADOS",
+    JOB_ID
+FROM EMPLOYEES
+GROUP BY JOB_ID
+ORDER BY "NÚMERO DE EMPLEADOS" DESC;
 
 
 --29. Lista los department_id que tengan más de 5 empleados (GROUP BY y HAVING)--
