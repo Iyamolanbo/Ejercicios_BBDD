@@ -54,7 +54,18 @@ FROM JOBS;
 
 
 --9. Lista la ciudad (city) y el estado o provincia (state_province) de la tabla LOCATIONS usando alias en español para ambas columnas--
-
+SELECT
+    CITY AS "CIUDAD",
+    STATE_PROVINCE AS "PROVINCIA"
+FROM LOCATIONS;
 
 
 --10. Calcula el salario mensual neto aproximado si se descuenta un 20 % (salary * 0.80) para los empleados, mostrando last_name, salary y "Salario Neto"--
+SELECT
+    LAST_NAME,
+    SALARY,
+    (SALARY*0.80) AS "SALARIO NETO"
+FROM EMPLOYEES;
+
+
+
