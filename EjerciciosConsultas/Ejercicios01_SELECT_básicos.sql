@@ -1,29 +1,37 @@
 --4. Determinar la estructura de la tabla DEPARTMENTS--
 DESCRIBE    DEPARTMENTS;
 
+
 --5. Determinar la estructura de la tabla EMPLOYEES--
 DESCRIBE    EMPLOYEES;
+
 
 --6. Determinar la estructura de la tabla COUNTRIES--
 DESCRIBE    COUNTRIES;
 
+
 --7. Determinar la estructura de la tabla LOCATIONS--
 DESCRIBE    LOCATIONS;
 
+
 --8. Determinar la estructura de la tabla JOBS--
 DESCRIBE    JOBS;
+
 
 --9. Listar todos los registros de employees--
 SELECT  *   
 FROM    EMPLOYEES;
 
+
 --10. Listar todos los registros de departments--
 SELECT *
 FROM DEPARTMENTS;
 
+
 --11. Listar todos los registros de jobs--
 SELECT *
 FROM JOBS;
+
 
 --12. Listar todos los registros de locations--
 SELECT *
@@ -56,6 +64,30 @@ SELECT
 FROM EMPLOYEES;
 
 
+/*16. Listar employee_id, last name, department id para todos los empleados y renombrar employee id como “ID of the employee”, 
+last name como “Name of the employee”, department id como “department ID”*/
+SELECT
+    EMPLOYEE_ID AS "ID OF THE EMPLOYEE",
+    LAST_NAME AS "NAME OF THE EMPLOYEE",
+    DEPARTMENT_ID AS "ID OF THE EMPLOYEE"
+FROM EMPLOYEES;
 
 
+--17. Listar el salario junto con el nombre de los empleados--
+SELECT
+    SALARY,
+    FIRST_NAME
+FROM EMPLOYEES;
+
+
+--18. Listar de la tabla countries las columnas country_id y country_name--
+SELECT
+    COUNTRY_ID,
+    COUNTRY_NAME
+FROM COUNTRIES;
+
+
+--19. Listar todos los registros de la tabla regions--
+SELECT * 
+FROM REGIONS;
 
