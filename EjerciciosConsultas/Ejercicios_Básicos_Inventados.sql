@@ -120,9 +120,13 @@ WHERE (COMMISSION_PCT IS NOT NULL) AND (SALARY > 8000);
 
 
 --19. Recupera los empleados del departamento 80 que ganen al menos 9000, o bien los del departamento 60 que ganen más de 5000 (cuida bien el uso de paréntesis)--
+SELECT *
+FROM EMPLOYEES
+WHERE (DEPARTMENT_ID = 80 AND SALARY < 9000) OR (DEPARTMENT_ID = 60 AND SALARY > 5000);
 
 
-
---20. Muestra los países (COUNTRIES) cuyo region_id esté dentro del conjunto (1, 2, 3) y cuyo nombre (country_name) no empiece por 'C'--
-
+--20. Muestra los países (COUNTRIES) cuyo region_id esté dentro del conjunto (1, 2, 3) y cuyo nombre (region_name) no empiece por 'A'--
+SELECT *
+FROM REGIONS
+WHERE (REGION_ID IN (1, 2, 3)) AND (REGION_NAME LIKE 'A%');
 
