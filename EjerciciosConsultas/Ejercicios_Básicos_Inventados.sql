@@ -96,19 +96,27 @@ WHERE SALARY BETWEEN 4000 AND 7000;
 
 
 --15. Busca todos los empleados cuyo nombre (first_name) empiece por la letra 'S'--
-
+SELECT *
+FROM EMPLOYEES
+WHERE FIRST_NAME LIKE 'S%';
 
 
 --16. Obtén los empleados cuyo apellido (last_name) contenga la secuencia 'man' (respetando mayúsculas/minúsculas según los datos de la tabla)--
-
+SELECT *
+FROM EMPLOYEES
+WHERE LAST_NAME LIKE '%man%';
 
 
 --17. Lista los empleados que no tengan comisión asignada (commission_pct a NULL)--
-
+SELECT *
+FROM EMPLOYEES
+WHERE COMMISSION_PCT IS NULL;
 
 
 --18. Muestra los empleados que sí tengan comisión asignada (commission_pct no nulo) y cuyo salario sea superior a 8000--
-
+SELECT *
+FROM EMPLOYEES
+WHERE (COMMISSION_PCT IS NOT NULL) AND (SALARY > 8000);
 
 
 --19. Recupera los empleados del departamento 80 que ganen al menos 9000, o bien los del departamento 60 que ganen más de 5000 (cuida bien el uso de paréntesis)--
