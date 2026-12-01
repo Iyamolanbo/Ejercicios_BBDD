@@ -192,7 +192,20 @@ ORDER BY "NÚMERO DE EMPLEADOS" DESC;
 
 
 --29. Lista los department_id que tengan más de 5 empleados (GROUP BY y HAVING)--
-
+SELECT 
+    DEPARTMENT_ID,
+    COUNT(DEPARTMENT_ID) AS "TRABAJADORES POR DEPARTAMENTO"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID
+HAVING COUNT(DEPARTMENT_ID) > 5;
 
 
 --30. Obtén los job_id cuyo salario promedio supere los 10000, mostrando el puesto y el salario promedio redondeado o directo--
+SELECT
+    JOB_ID,
+    AVG(SALARY) AS "SALARIO PROMEDIO"
+FROM EMPLOYEES
+GROUP BY JOB_ID
+HAVING AVG(SALARY)>10000;
+
+
