@@ -125,3 +125,52 @@ FROM JOB_HISTORY;
 --24. Listar el contenido de la tabla DUAL--
 SELECT *
 FROM DUAL;
+
+
+--25. Realizar el siguiente cálculo usando la tabla dual: (5*2)+10 y nombrar la columna como Calculo--
+SELECT
+    (5*2)+10 AS "CÁLCULO"
+FROM DUAL;
+
+
+--26. Calcular y mostrar el sueldo anual de los empleados--
+SELECT
+    SALARY*12
+FROM EMPLOYEES;
+
+
+--27. Listar los diferentes job_id de empleados--
+SELECT DISTINCT
+    JOB_ID
+FROM EMPLOYEES;
+
+
+--28. Listar en una única columna el nombre y el job_id de cada empleado. Nombrar la columna Nombre y Codigo de trabajo--
+SELECT
+    FIRST_NAME || ', ' || JOB_ID AS "NOMBRE Y CÓDIGO DE TRABAJO"
+FROM EMPLOYEES;
+
+
+--29. Mostrar el valor de todos los campos de la tabla empleados en una única columna separados por comas--
+SELECT
+    EMPLOYEE_ID || ', ' ||
+    FIRST_NAME || ', ' ||
+    LAST_NAME || ', ' ||
+    EMAIL || ', ' ||
+    PHONE_NUMBER || ', ' ||
+    HIRE_DATE || ', ' ||
+    JOB_ID || ', ' ||
+    SALARY || ', ' ||
+    COMMISSION_PCT || ', ' ||
+    MANAGER_ID || ', ' ||
+    DEPARTMENT_ID AS "INFORMACIÓN DEL EMPLEADO"
+FROM EMPLOYEES;
+
+
+--30. Mostrar el valor de todos los campos de la tabla departamentos en una única columna separados por comas--
+SELECT
+    DEPARTMENT_ID || ', ' ||
+    DEPARTMENT_NAME || ', ' ||
+    MANAGER_ID || ', ' ||
+    LOCATION_ID
+FROM DEPARTMENTS;
