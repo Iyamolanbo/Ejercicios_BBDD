@@ -91,3 +91,37 @@ FROM COUNTRIES;
 SELECT * 
 FROM REGIONS;
 
+
+--20. Listar las columnas employee_id, start_date y end_date de la tabla Job_history. Renombre dichas columnas como empleado, fecha_inicio, fecha fin respectivamente--
+SELECT
+    EMPLOYEE_ID AS "EMPLEADO",
+    START_DATE AS "FECHA_INICIO",
+    END_DATE AS "FECHA FIN"
+FROM JOB_HISTORY;
+
+
+--21. Listar los id de departamentos (department_id) de la tabla departments sin registros repetidos--
+SELECT DISTINCT
+    DEPARTMENT_ID
+FROM DEPARTMENTS;
+
+
+--22. Listar los id de trabajo (job_id) de la tabla jobs sin registros repetidos--
+SELECT DISTINCT
+    JOB_ID
+FROM JOBS;
+
+
+--23. Listar las columnas employee_id, job_id, start_date, end_date y calcular el número de días que el empleado es contratado (end_date-start_date), llamar a esta columna dias_contratado--
+SELECT
+    EMPLOYEE_ID,
+    JOB_ID,
+    START_DATE,
+    END_DATE,
+    (END_DATE-START_DATE) AS "DIAS_COTRATADO"
+FROM JOB_HISTORY;
+
+
+--24. Listar el contenido de la tabla DUAL--
+SELECT *
+FROM DUAL;
