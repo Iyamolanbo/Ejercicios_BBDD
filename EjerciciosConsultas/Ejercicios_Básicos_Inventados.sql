@@ -68,4 +68,53 @@ SELECT
 FROM EMPLOYEES;
 
 
+--11. Muestra el nombre, apellido y salario de los empleados que ganen más de 10000--
+SELECT
+    FIRST_NAME,
+    LAST_NAME,
+    SALARY
+FROM EMPLOYEES
+WHERE SALARY > 10000;
+
+
+--12. Obtén los datos de los empleados cuyo identificador de departamento (department_id) sea 50--
+SELECT *
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID = 50;
+
+
+--13. Lista los empleados cuyo puesto (job_id) sea 'IT_PROG' o 'ST_CLERK'--
+SELECT *
+FROM EMPLOYEES
+WHERE JOB_ID = 'IT_PROG' OR JOB_ID = 'ST_CLERK';
+
+
+--14. Muestra los empleados cuyo salario esté comprendido entre 4000 y 7000 (ambos inclusive) usando BETWEEN--
+SELECT *
+FROM EMPLOYEES
+WHERE SALARY BETWEEN 4000 AND 7000;
+
+
+--15. Busca todos los empleados cuyo nombre (first_name) empiece por la letra 'S'--
+
+
+
+--16. Obtén los empleados cuyo apellido (last_name) contenga la secuencia 'man' (respetando mayúsculas/minúsculas según los datos de la tabla)--
+
+
+
+--17. Lista los empleados que no tengan comisión asignada (commission_pct a NULL)--
+
+
+
+--18. Muestra los empleados que sí tengan comisión asignada (commission_pct no nulo) y cuyo salario sea superior a 8000--
+
+
+
+--19. Recupera los empleados del departamento 80 que ganen al menos 9000, o bien los del departamento 60 que ganen más de 5000 (cuida bien el uso de paréntesis)--
+
+
+
+--20. Muestra los países (COUNTRIES) cuyo region_id esté dentro del conjunto (1, 2, 3) y cuyo nombre (country_name) no empiece por 'C'--
+
 
