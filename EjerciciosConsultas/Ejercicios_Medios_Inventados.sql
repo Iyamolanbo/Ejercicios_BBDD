@@ -32,13 +32,30 @@ WHERE (PHONE_NUMBER LIKE '515%' OR PHONE_NUMBER LIKE '%9') AND (LAST_NAME LIKE '
 
 /*4. Seleccionar el apellido, salario y puesto (job_id) de los empleados que tengan un salario fuera del rango de 4000$ a 10000$ y cuyo puesto
 sea IT_PROG, SA_REP o ST_CLERK*/
-
+SELECT
+    LAST_NAME,
+    SALARY,
+    JOB_ID
+FROM EMPLOYEES
+WHERE (SALARY NOT BETWEEN '4000' AND '10000') AND (JOB_ID IN ('IT_PROG', 'SA_REP', 'ST_CLERK'));
 
 
 /*5. Obtener los detalles del puesto (job_id, job_title, min_salary, max_salary) de la tabla JOBS donde la diferencia entre el salario
 máximo y el salario mínimo sea superior a 7000$ y el título contenga la palabra Manager*/
-
+SELECT
+    JOB_ID,
+    JOB_TITLE,
+    MIN_SALARY,
+    MAX_SALARY
+FROM JOBS
+WHERE (MAX_SALARY - MIN_SALARY > 7000) AND (JOB_TITLE LIKE '%manager' OR JOB_TITLE LIKE '%Manager' OR JOB_TITLE LIKE '%manager%' OR JOB_TITLE LIKE '%Manager%');
 
 
 /*6. Consultar la tabla LOCATIONS para listar aquellas ciudades y direcciones (street_address) cuya provincia/estado (state_province) 
 sea nula o cuyo código postal (postal_code) contenga un espacio en blanco*/
+SELECT
+    CITY,
+    STREET_ADDRESS
+FROM LOCATIONS
+WHERE (STATE_PROVINCE IS NULL) OR (POSTAL_CODE IS NULL);
+
