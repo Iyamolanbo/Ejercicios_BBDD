@@ -59,3 +59,48 @@ SELECT
 FROM LOCATIONS
 WHERE (STATE_PROVINCE IS NULL) OR (POSTAL_CODE IS NULL);
 
+
+/*7. Para cada empleado, calcular el sueldo mensual total sumando el salario base y el importe correspondiente a su comisión
+(si no tiene comisión, el importe a sumar debe ser 0). Mostrar en una única columna con el alias "Ingreso Mensual Completo" la estructura:
+LAST_NAME, FIRST_NAME - Ingreso Total: SALARIO_TOTAL*/
+SELECT
+    LAST_NAME || ', ' ||
+    FIRST_NAME || ' - ' ||
+    (SALARY+(SALARY*COMMISSION_PCT)) AS "INGRESO MENSUAL COMPLETO"
+FROM EMPLOYEES;
+
+
+
+/*8. Mostrar el ID de empleado, apellido, salario actual y una columna llamada "Incremento Proyectado" que calcule el salario anual incrementado en un
+8.5% más un bono fijo de 500 $, aplicable únicamente a aquellos empleados que no perciben comisión*/
+SELECT
+    EMPLOYEE_ID,
+    LAST_NAME,
+    SALARY,
+    (SALARY*0.085)+500 AS "INCREMENTO PROYECTADO"
+FROM EMPLOYEES
+WHERE COMMISSION_PCT IS NULL;
+
+
+/*9. Obtener el apellido, fecha de contratación y los días transcurridos desde que el empleado fue contratado hasta la fecha actual (SYSDATE),
+redondeando el resultado a 0 decimales y nombrando la columna como Dias en la Empresa.*/
+SELECT
+    LAST_NAME,
+    HIRE_DATE,
+    TRUNC((SYSDATE - HIRE_DATE),0) AS "DÍAS EN LA EMPRESA"
+FROM EMPLOYEES;
+
+
+/*10. Generar un informe de la tabla `EMPLOYEES` que calcule la retención fiscal anual estimada: un **15%** del salario anual si el salario base mensual
+supera los **8000 $**, o un **10%** si es menor o igual. Mostrar el apellido, el salario base y la columna calculada como `"Retencion Anual"`*/
+
+
+
+/*11. Listar el código de empleado, el puesto (`job_id`) y una columna calculada llamada `"Importe Comision Mensual"` que muestre el valor en dólares de
+la comisión percibida (`salary * commission_pct`). Si el empleado no tiene comisión, debe mostrar el valor `0`*/
+
+
+
+/*12. Consultar la tabla `JOB_HISTORY` y calcular la duración en días de cada periodo trabajado (`end_date - start_date`), mostrando el `employee_id`, `job_id`
+y los días transcurridos bajo el alias `"Dias Servidos"`*/
+
