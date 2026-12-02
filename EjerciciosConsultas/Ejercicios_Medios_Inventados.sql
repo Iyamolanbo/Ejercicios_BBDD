@@ -157,18 +157,35 @@ FROM JOBS
 ORDER BY "SALARIO MEDIO TEÓRICO" DESC;
 
 
+/*16.  Mostrar los empleados cuyo identificador de mánager (manager_id) no sea nulo, ordenados en orden ascendente por department_id y, para departamentos
+iguales, en orden descendente por fecha de contratación (hire_date)*/
+SELECT 
+    EMPLOYEE_ID,
+    LAST_NAME,
+    DEPARTMENT_ID,
+    HIRE_DATE,
+    MANAGER_ID
+FROM EMPLOYEES
+WHERE MANAGER_ID IS NOT NULL
+ORDER BY DEPARTMENT_ID ASC, HIRE_DATE DESC;
 
-/*16.  Mostrar los empleados cuyo identificador de mánager (`manager_id`) **no sea nulo**, ordenados en orden ascendente por `department_id` y, para departamentos
-iguales, en orden descendente por fecha de contratación (`hire_date`)*/
 
-
-
-/*17. Obtener de la tabla `COUNTRIES` el ID del país, el nombre del país y el ID de región, ordenados por `region_id` en orden descendente y luego por country_name
+/*17. Obtener de la tabla COUNTRIES el ID del país, el nombre del país y el ID de región, ordenados por region_id en orden descendente y luego por country_name
 en orden ascendente*/
-
+SELECT
+    COUNTRY_ID,
+    COUNTRY_NAME,
+    REGION_ID
+FROM COUNTRIES
+ORDER BY REGION_ID DESC, COUNTRY_NAME ASC;
 
 
 /*18. Listar el apellido, el salario y la comisión de todos los empleados, forzando a que los empleados que perciben comisión aparezcan primero ordenados de mayor 
 a menor comisión, y los que no tienen comisión aparezcan al final (NULLS LAST)*/
-
+SELECT
+    LAST_NAME,
+    SALARY,
+    COMMISSION_PCT
+FROM EMPLOYEES
+ORDER BY COMMISSION_PCT DESC NULLS LAST;
 
