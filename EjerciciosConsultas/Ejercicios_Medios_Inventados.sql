@@ -66,7 +66,10 @@ LAST_NAME, FIRST_NAME - Ingreso Total: SALARIO_TOTAL*/
 SELECT
     LAST_NAME || ', ' ||
     FIRST_NAME || ' - ' ||
-    (SALARY+(SALARY*COMMISSION_PCT)) AS "INGRESO MENSUAL COMPLETO"
+    CASE
+        WHEN COMMISSION_PCT > 0.0 THEN (SALARY+(SALARY*COMMISSION_PCT))
+        ELSE SALARY
+    END AS "INGRESO MENSUAL COMPLETO"
 FROM EMPLOYEES;
 
 
@@ -83,7 +86,7 @@ WHERE COMMISSION_PCT IS NULL;
 
 
 /*9. Obtener el apellido, fecha de contratación y los días transcurridos desde que el empleado fue contratado hasta la fecha actual (SYSDATE),
-redondeando el resultado a 0 decimales y nombrando la columna como Dias en la Empresa.*/
+redondeando el resultado a 0 decimales y nombrando la columna como "Dias en la Empresa"*/
 SELECT
     LAST_NAME,
     HIRE_DATE,
@@ -91,16 +94,37 @@ SELECT
 FROM EMPLOYEES;
 
 
-/*10. Generar un informe de la tabla `EMPLOYEES` que calcule la retención fiscal anual estimada: un **15%** del salario anual si el salario base mensual
-supera los **8000 $**, o un **10%** si es menor o igual. Mostrar el apellido, el salario base y la columna calculada como `"Retencion Anual"`*/
+/*10. Generar un informe de la tabla EMPLOYEES que calcule la retención fiscal anual estimada: un 10% del salario anual si el salario base mensual
+supera los 1000$, o un 5% si es menor o igual. Mostrar el apellido, el salario base y la columna calculada como "Retencion Anual"*/
+SELECT
+    LAST_NAME,
+    SALARY,
+    CASE
+        WHEN (SALARY/12) > 1000 THEN SALARY*0.10
+        ELSE SALARY*0.05
+    END AS "RETENCIÓN ANUAL"
+FROM EMPLOYEES;
 
 
+/*11. Listar el código de empleado, el puesto (job_id) y una columna calculada llamada "Importe Comision Mensual" que muestre el valor en dólares de
+la comisión percibida (salary * commission_pct). Si el empleado no tiene comisión, debe mostrar el valor 0*/
+SELECT
+    EMPLOYEE_ID,
+    JOB_ID,
+    CASE
+        WHEN COMMISSION_PCT > 0.0 THEN (SALARY*COMMISSION_PCT)
+        ELSE 0
+    END AS "IMPORTE COMISIÓN MENSUAL"
+FROM EMPLOYEES;
 
-/*11. Listar el código de empleado, el puesto (`job_id`) y una columna calculada llamada `"Importe Comision Mensual"` que muestre el valor en dólares de
-la comisión percibida (`salary * commission_pct`). Si el empleado no tiene comisión, debe mostrar el valor `0`*/
+
+/*12. Consultar la tabla JOB_HISTORY y calcular la duración en días de cada periodo trabajado (end_date - start_date), mostrando el employee_id, job_id
+y los días transcurridos bajo el alias "Dias Servidos"*/
+SELECT
+    EMPLOYEE_ID,
+    JOB_ID,
+    (END_DATE - START_DATE) AS "DÍAS SERVIDOS"
+FROM JOB_HISTORY;
 
 
-
-/*12. Consultar la tabla `JOB_HISTORY` y calcular la duración en días de cada periodo trabajado (`end_date - start_date`), mostrando el `employee_id`, `job_id`
-y los días transcurridos bajo el alias `"Dias Servidos"`*/
 
