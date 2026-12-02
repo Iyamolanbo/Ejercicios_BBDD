@@ -127,4 +127,48 @@ SELECT
 FROM JOB_HISTORY;
 
 
+/*13. Listar el apellido, el código de departamento y el porcentaje de comisión (commission_pct) de todos los empleados del departamento 80, ordenados
+en primer lugar por comisión de forma descendente colocando los valores nulos al principio (NULLS FIRST), y en segundo lugar por apellido alfabéticamente*/
+SELECT
+    LAST_NAME,
+    EMPLOYEE_ID,
+    COMMISSION_PCT
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID = 80
+ORDER BY COMMISSION_PCT ASC NULLS FIRST, LAST_NAME ASC;
+
+
+/*14. Obtener el ID de empleado, salario mensual y salario anual total considerando comisiones (SALARY * 12) + (SALARY * 12 * NVL(COMMISSION_PCT,0)), 
+ordenando los resultados de forma descendente por la tercera columna utilizando su posición en el SELECT*/
+SELECT
+    EMPLOYEE_ID,
+    ROUND((SALARY/12), 2) AS "SALARIO MENSUAL",
+    (SALARY * 12) + (SALARY * 12 * NVL(COMMISSION_PCT,0)) AS "SALARIO ANUAL COMISIONADO"
+FROM EMPLOYEES
+ORDER BY "SALARIO ANUAL COMISIONADO" DESC;
+
+
+/*15. Seleccionar el título del puesto (job_title) y el salario medio teórico (min_salary + max_salary) / 2 de la tabla JOBS, ordenando la salida por 
+dicho salario medio en orden descendente*/
+SELECT
+    JOB_TITLE,
+    (MIN_SALARY + MAX_SALARY)/2 AS "SALARIO MEDIO TEÓRICO"
+FROM JOBS
+ORDER BY "SALARIO MEDIO TEÓRICO" DESC;
+
+
+
+/*16.  Mostrar los empleados cuyo identificador de mánager (`manager_id`) **no sea nulo**, ordenados en orden ascendente por `department_id` y, para departamentos
+iguales, en orden descendente por fecha de contratación (`hire_date`)*/
+
+
+
+/*17. Obtener de la tabla `COUNTRIES` el ID del país, el nombre del país y el ID de región, ordenados por `region_id` en orden descendente y luego por country_name
+en orden ascendente*/
+
+
+
+/*18. Listar el apellido, el salario y la comisión de todos los empleados, forzando a que los empleados que perciben comisión aparezcan primero ordenados de mayor 
+a menor comisión, y los que no tienen comisión aparezcan al final (NULLS LAST)*/
+
 
