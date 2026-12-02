@@ -189,3 +189,70 @@ SELECT
 FROM EMPLOYEES
 ORDER BY COMMISSION_PCT DESC NULLS LAST;
 
+
+--19. Calcular el salario total anual invertido por la empresa en el departamento 80, el salario promedio redondeado a 2 decimales, el salario máximo y el salario mínimo--
+SELECT 
+    SUM(SALARY) AS "SALARIO TOTAL ANUAL",
+    ROUND(AVG(SALARY), 2) AS "SALARIO PROMEDIO",
+    MAX(SALARY) AS "SALARIO MÁXIMO",
+    MIN(SALARY) AS "SALARIO MÍNIMO"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID
+HAVING DEPARTMENT_ID = 80;
+
+
+--20. Determinar el número total de empleados que reciben comisión y el importe total pagado en comisiones mensuales (salary * commission_pct) en toda la empresa--
+SELECT
+    COUNT(*) AS "NÚMERO TOTAL DE EMPLEADOS",
+    SUM(SALARY*COMMISSION_PCT) AS "IMPORTE TOTAL COMISIONES"
+FROM EMPLOYEES
+WHERE COMMISSION_PCT IS NOT NULL;
+
+
+--21. Hallar la fecha de contratación más antigua (MIN) y la más reciente (MAX) de la plantilla, nombrando las columnas como "Primer Fichaje" y "Ultimo Fichaje"--
+SELECT
+    MIN(HIRE_DATE) AS "PRIMER FICHAJE",
+    MAX(HIRE_DATE) AS "ÚLTIMO FICHAJE"
+FROM EMPLOYEES;
+
+
+--22. Contar cuántos empleados pertenecen a los departamentos 50 u 80 y tienen un salario superior a 5000$--
+
+
+
+--23. Calcular el salario promedio de los empleados que fueron contratados a partir del 01/01/2006--
+
+
+
+--24. En la tabla LOCATIONS, contar cuántas ciudades diferentes existen registradas por cada país, excluyendo aquellas ubicaciones que no tengan código postal--
+
+
+
+--25. Obtener el ID de departamento, el salario promedio (redondeado a 2 decimales) y el número de empleados para cada departamento que tenga más de 5 empleados--
+
+
+
+/*26. Listar los códigos de puesto (job_id) junto con la suma total de salarios de cada puesto, omitiendo el puesto 'AD_PRES' y mostrando solo aquellos 
+puestos cuya suma salarial sea superior a 20000$*/
+
+
+
+/*27. Para cada mánager (manager_id), calcular el número de empleados a su cargo y el salario mínimo de sus subordinados. Excluir los empleados que no tienen 
+mánager y mostrar solo aquellos mánagers que tengan a su cargo 3 o más empleados*/
+
+
+
+/*28. Obtener el salario máximo de cada departamento, mostrando el department_id y dicho salario máximo, únicamente para aquellos departamentos cuyo salario 
+máximo sea superior a 10000$, ordenando el resultado de mayor a menor salario*/
+
+
+
+/*29. Agrupar por departamento y puesto (department_id, job_id) mostrando el recuento de empleados y el salario promedio, filtrando únicamente aquellos grupos
+donde el salario promedio esté entre 3000$ y 9000$*/
+
+
+
+/*30. Listar los departamentos (department_id) en los que la diferencia entre el salario máximo y el salario mínimo de sus empleados sea mayor a 4000$, 
+mostrando el department_id, el salario máximo, el salario mínimo y la diferencia calculada*/
+
+
