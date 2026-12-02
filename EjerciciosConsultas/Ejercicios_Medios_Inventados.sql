@@ -240,17 +240,35 @@ GROUP BY COUNTRY_ID;
 
 
 --25. Obtener el ID de departamento, el salario promedio (redondeado a 2 decimales) y el número de empleados para cada departamento que tenga más de 5 empleados--
-
+SELECT
+    DEPARTMENT_ID,
+    ROUND(AVG(SALARY), 2) AS "SALARIO PROMEDIO",
+    COUNT(EMPLOYEE_ID) AS "EMPLEADOS POR DEPARTAMENTO"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID
+HAVING COUNT(EMPLOYEE_ID) > 5;
 
 
 /*26. Listar los códigos de puesto (job_id) junto con la suma total de salarios de cada puesto, omitiendo el puesto 'AD_PRES' y mostrando solo aquellos 
 puestos cuya suma salarial sea superior a 20000$*/
-
+SELECT
+    JOB_ID,
+    SUM(SALARY) AS "SUMA SALARIO POR PUESTO"
+FROM EMPLOYEES
+GROUP BY JOB_ID
+HAVING SUM(SALARY) > 20000 AND JOB_ID NOT LIKE 'AD_PRES';
 
 
 /*27. Para cada mánager (manager_id), calcular el número de empleados a su cargo y el salario mínimo de sus subordinados. Excluir los empleados que no tienen 
 mánager y mostrar solo aquellos mánagers que tengan a su cargo 3 o más empleados*/
-
+SELECT 
+    MANAGER_ID,
+    COUNT(MANAGER_ID) AS "EMPLEADOS A SU CARGO",
+    MIN(SALARY) AS "SALARIO MÍNIMO EMPLEADOS"
+FROM EMPLOYEES
+WHERE MANAGER_ID IS NOT NULL
+GROUP BY MANAGER_ID
+HAVING COUNT(MANAGER_ID) >= 3;
 
 
 /*28. Obtener el salario máximo de cada departamento, mostrando el department_id y dicho salario máximo, únicamente para aquellos departamentos cuyo salario 
