@@ -217,15 +217,26 @@ FROM EMPLOYEES;
 
 
 --22. Contar cuántos empleados pertenecen a los departamentos 50 u 80 y tienen un salario superior a 5000$--
-
+SELECT
+    COUNT(*) AS "NÚMERO DE EMPLEADOS"
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID IN (50, 80) AND SALARY > 5000;
 
 
 --23. Calcular el salario promedio de los empleados que fueron contratados a partir del 01/01/2006--
-
+SELECT
+    ROUND(AVG(SALARY), 2) AS "SALARIO PROMEDIO"
+FROM EMPLOYEES
+WHERE HIRE_DATE >= '01-01-2006';
 
 
 --24. En la tabla LOCATIONS, contar cuántas ciudades diferentes existen registradas por cada país, excluyendo aquellas ubicaciones que no tengan código postal--
-
+SELECT
+    COUNT(DISTINCT CITY) AS "CIUDADES POR PAÍSES",
+    COUNTRY_ID
+FROM LOCATIONS
+WHERE POSTAL_CODE IS NOT NULL
+GROUP BY COUNTRY_ID;
 
 
 --25. Obtener el ID de departamento, el salario promedio (redondeado a 2 decimales) y el número de empleados para cada departamento que tenga más de 5 empleados--
