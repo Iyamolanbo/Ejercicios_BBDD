@@ -273,15 +273,35 @@ HAVING COUNT(MANAGER_ID) >= 3;
 
 /*28. Obtener el salario máximo de cada departamento, mostrando el department_id y dicho salario máximo, únicamente para aquellos departamentos cuyo salario 
 máximo sea superior a 10000$, ordenando el resultado de mayor a menor salario*/
-
+SELECT
+    DEPARTMENT_ID,
+    MAX(SALARY) AS "SALARIO MÁXIMO"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID
+HAVING MAX(SALARY) > 10000
+ORDER BY MAX(SALARY) DESC;
 
 
 /*29. Agrupar por departamento y puesto (department_id, job_id) mostrando el recuento de empleados y el salario promedio, filtrando únicamente aquellos grupos
 donde el salario promedio esté entre 3000$ y 9000$*/
-
+SELECT
+    DEPARTMENT_ID,
+    JOB_ID,
+    COUNT(DEPARTMENT_ID) AS "EMPLEADOS",
+    ROUND(AVG(SALARY), 2) AS "SALARIO PROMEDIO"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID, JOB_ID
+HAVING ROUND(AVG(SALARY), 2) BETWEEN 3000 AND 9000;
 
 
 /*30. Listar los departamentos (department_id) en los que la diferencia entre el salario máximo y el salario mínimo de sus empleados sea mayor a 4000$, 
 mostrando el department_id, el salario máximo, el salario mínimo y la diferencia calculada*/
-
+SELECT
+    DEPARTMENT_ID,
+    MAX(SALARY) AS "SALARIO MÁXIMO",
+    MIN(SALARY) AS "SALARIO MÍNIMO",
+    (MAX(SALARY) - MIN(SALARY)) AS "DIFERENCIA MAX-MIN"
+FROM EMPLOYEES
+GROUP BY DEPARTMENT_ID
+HAVING (MAX(SALARY) - MIN(SALARY)) > 4000;
 
