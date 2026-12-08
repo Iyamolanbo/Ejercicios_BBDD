@@ -86,6 +86,14 @@ WHERE SALARY > '&_';
 /**11.	Cree una consulta que solicite por pantalla al usuario una ID de manager y genere la ID de empleado, el apellido, el salario y el departamento para los 
 empleados de ese manager. Ordenar el informe por una columna que se introduzca por pantalla. Puede probar los datos con los siguientes valores: manager ID = 103,
 ordenado por last name manager ID = 201, ordenado por salary manager ID = 124, ordenado por employee ID*/
+SELECT
+    EMPLOYEE_ID,
+    LAST_NAME,
+    SALARY,
+    DEPARTMENT_ID
+FROM EMPLOYEES
+WHERE MANAGER_ID LIKE '&_'
+ORDER BY EMPLOYEE_ID ASC;
 
 
 --12.	Mostrar todos los apellidos de los empleados en los que la tercera letra del nombre es a--
