@@ -41,3 +41,9 @@ ORDER BY FIRST_NAME ASC;
 
 
 --6. Mostrar el apellido y el salario de los empleados que ganan entre 5000 y 12000, y están en el departamento 20 o 50--
+SELECT
+    LAST_NAME,
+    SALARY
+FROM EMPLOYEES
+WHERE (SALARY BETWEEN 5000 AND 12000) AND DEPARTMENT_ID IN (20, 50);
+
