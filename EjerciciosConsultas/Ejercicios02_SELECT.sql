@@ -57,6 +57,11 @@ WHERE HIRE_DATE BETWEEN '01/01/1994' AND '31/12/1994';
 
 
 --8. Cree un informe para mostrar el apellido y el título del trabajo de todos los empleados que no tienen un administrador--
+SELECT
+    LAST_NAME,
+    JOB_ID
+FROM EMPLOYEES
+WHERE MANAGER_ID IS NULL;
 
 
 --9. Muestra el apellido, el salario y la comisión de todos los empleados que ganan comisiones. Clasifica los datos en orden descendente de salario y comisiones--
