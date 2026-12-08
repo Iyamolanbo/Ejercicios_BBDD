@@ -32,7 +32,12 @@ WHERE LAST_NAME IN ('Matos', 'Taylor');
 
 
 --5. Mostrar el apellido y el número de departamento de todos los empleados en los departamentos 20 o 50 en orden alfabético ascendente por nombre--
-
+SELECT
+    LAST_NAME,
+    DEPARTMENT_ID
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID IN (20, 50)
+ORDER BY FIRST_NAME ASC;
 
 
 --6. Mostrar el apellido y el salario de los empleados que ganan entre 5000 y 12000, y están en el departamento 20 o 50--
