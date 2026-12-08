@@ -72,3 +72,20 @@ SELECT
 FROM EMPLOYEES
 WHERE COMMISSION_PCT IS NOT NULL
 ORDER BY SALARY DESC, COMMISSION_PCT DESC;
+
+
+/**10. Los miembros del departamento de recursos humanos quieren un informe que muestre el apellido y el salario de los empleados que ganan más de una cantidad que
+el usuario especifica después de introducirlo por pantalla (utilizar ampersand &)*/
+SELECT
+    LAST_NAME,
+    SALARY
+FROM EMPLOYEES
+WHERE SALARY > '&_';
+
+
+/**11.	Cree una consulta que solicite por pantalla al usuario una ID de manager y genere la ID de empleado, el apellido, el salario y el departamento para los 
+empleados de ese manager. Ordenar el informe por una columna que se introduzca por pantalla. Puede probar los datos con los siguientes valores: manager ID = 103,
+ordenado por last name manager ID = 201, ordenado por salary manager ID = 124, ordenado por employee ID*/
+
+
+--12.	Mostrar todos los apellidos de los empleados en los que la tercera letra del nombre es a--
