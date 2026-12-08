@@ -47,3 +47,17 @@ SELECT
 FROM EMPLOYEES
 WHERE (SALARY BETWEEN 5000 AND 12000) AND DEPARTMENT_ID IN (20, 50);
 
+
+--7. El departamento de recursos humanos necesita un informe que muestre el apellido y la fecha de contratación de todos los empleados que fueron contratados en 1994--
+SELECT
+    LAST_NAME,
+    HIRE_DATE
+FROM EMPLOYEES
+WHERE HIRE_DATE BETWEEN '01/01/1994' AND '31/12/1994';
+
+
+--8. Cree un informe para mostrar el apellido y el título del trabajo de todos los empleados que no tienen un administrador--
+
+
+--9. Muestra el apellido, el salario y la comisión de todos los empleados que ganan comisiones. Clasifica los datos en orden descendente de salario y comisiones--
+
