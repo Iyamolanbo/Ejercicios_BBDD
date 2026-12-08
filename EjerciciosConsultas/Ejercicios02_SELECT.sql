@@ -15,3 +15,24 @@ WHERE EMPLOYEE_ID LIKE 176;
 
 
 --3.Listar el apellido y el salario de todos los empleados cuyo salario no esté en el rango de 5000 a 12000--
+SELECT
+    LAST_NAME,
+    SALARY
+FROM EMPLOYEES
+WHERE SALARY NOT BETWEEN 5000 AND 12000;
+
+
+--4. Cree un informe para mostrar el apellido, la identificación del trabajo y la fecha de inicio de los empleados cuyos apellidos son Matos y Taylor--
+SELECT
+    LAST_NAME,
+    EMPLOYEE_ID,
+    HIRE_DATE
+FROM EMPLOYEES
+WHERE LAST_NAME IN ('Matos', 'Taylor');
+
+
+--5. Mostrar el apellido y el número de departamento de todos los empleados en los departamentos 20 o 50 en orden alfabético ascendente por nombre--
+
+
+
+--6. Mostrar el apellido y el salario de los empleados que ganan entre 5000 y 12000, y están en el departamento 20 o 50--
