@@ -101,3 +101,47 @@ SELECT
     LAST_NAME
 FROM EMPLOYEES
 WHERE LAST_NAME LIKE '__a%';
+
+
+--13. Muestra los apellidos de todos los empleados que tienen tanto una como una e en sus apellidos--
+SELECT
+    LAST_NAME
+FROM EMPLOYEES
+WHERE LAST_NAME LIKE '_e%' OR LAST_NAME LIKE 'E%' OR LAST_NAME LIKE '%e'; 
+
+
+/**14.	Muestre el apellido, el trabajo y el salario de todos los empleados cuyo trabajo (job_id) sea el de un representante de ventas o el de un dependiente
+('SA_REP' o 'ST_CLERK'), y cuyo salario no sea igual a 2500, 3500 o 7000*/
+
+
+--15.	Mostrar el apellido, el salario y la comisión de todos los empleados cuyo importe de comisión sea del 20%--
+
+
+--16.	Mostrar las columnas de jobs donde el salario mínimo es mayor que 10000--
+
+
+--17.	Mostrar first_name y hire_Date de los empleados que son IT Programmer IT_PROG o Sales Man SA_MAN--
+
+
+--18.	Mostrar empleados que ingresaron después del 1° de enero de 2008--
+
+
+--19.	Mostrar los detalles de los empleados con id 150 o 160--
+
+
+--20.	Mostrar first_name, salary, commission_pct y hire_date de los empleados con salario menor a 10000--
+
+
+--21.	Mostrar job_title, la diferencia entre el salario mínimo y máximo para los jobs con max_salary en el rango de 10000 a 20000--
+
+
+--22.	Mostrar los detalles de los jobs en orden descendente por title--
+
+
+--23.	Mostrar el nombre completo de los empleados cuyo first_name o last_name comience con A--
+
+
+--24.	Mostrar los datos de los nombres de departamentos que contienen una m--
+
+
+--25.	Mostrar los datos de los empleados cuyo commission_pct es nulo, tienen un salario en el rango de 5000 y 10000 y su departamento--
