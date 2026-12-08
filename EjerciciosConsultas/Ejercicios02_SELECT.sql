@@ -97,3 +97,7 @@ ORDER BY EMPLOYEE_ID ASC;
 
 
 --12.	Mostrar todos los apellidos de los empleados en los que la tercera letra del nombre es a--
+SELECT
+    LAST_NAME
+FROM EMPLOYEES
+WHERE LAST_NAME LIKE '__a%';
