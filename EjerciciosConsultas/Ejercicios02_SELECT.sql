@@ -65,4 +65,10 @@ WHERE MANAGER_ID IS NULL;
 
 
 --9. Muestra el apellido, el salario y la comisión de todos los empleados que ganan comisiones. Clasifica los datos en orden descendente de salario y comisiones--
-
+SELECT
+    LAST_NAME,
+    SALARY,
+    COMMISSION_PCT
+FROM EMPLOYEES
+WHERE COMMISSION_PCT IS NOT NULL
+ORDER BY SALARY DESC, COMMISSION_PCT DESC;
