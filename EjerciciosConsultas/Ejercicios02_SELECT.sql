@@ -167,7 +167,12 @@ FROM EMPLOYEES
 WHERE SALARY < 10000;
 
 
---21. Mostrar job_title, la diferencia entre el salario m?nimo y m?ximo para los jobs con max_salary en el rango de 10000 a 20000--
+--21. Mostrar job_title, la diferencia entre el salario mínimo y máximo para los jobs con max_salary en el rango de 10000 a 20000--
+SELECT
+    JOB_TITLE,
+    (MAX_SALARY - MIN_SALARY) AS "DIFERENCIA MAX-MIN"
+FROM JOBS
+WHERE MAX_SALARY BETWEEN 10000 AND 20000;
 
 
 --22. Mostrar los detalles de los jobs en orden descendente por title--
