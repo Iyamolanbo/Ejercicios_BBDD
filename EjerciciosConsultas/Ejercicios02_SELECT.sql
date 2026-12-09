@@ -152,21 +152,24 @@ WHERE HIRE_DATE > '10/01/2008';
 
 
 --19. Mostrar los detalles de los empleados con id 150 o 160--
+SELECT *
+FROM EMPLOYEES
+WHERE EMPLOYEE_ID IN (150, 160);
 
 
---20.	Mostrar first_name, salary, commission_pct y hire_date de los empleados con salario menor a 10000--
+--20. Mostrar first_name, salary, commission_pct y hire_date de los empleados con salario menor a 10000--
 
 
---21.	Mostrar job_title, la diferencia entre el salario m?nimo y m?ximo para los jobs con max_salary en el rango de 10000 a 20000--
+--21. Mostrar job_title, la diferencia entre el salario m?nimo y m?ximo para los jobs con max_salary en el rango de 10000 a 20000--
 
 
---22.	Mostrar los detalles de los jobs en orden descendente por title--
+--22. Mostrar los detalles de los jobs en orden descendente por title--
 
 
---23.	Mostrar el nombre completo de los empleados cuyo first_name o last_name comience con A--
+--23. Mostrar el nombre completo de los empleados cuyo first_name o last_name comience con A--
 
 
---24.	Mostrar los datos de los nombres de departamentos que contienen una m--
+--24. Mostrar los datos de los nombres de departamentos que contienen una m--
 
 
---25.	Mostrar los datos de los empleados cuyo commission_pct es nulo, tienen un salario en el rango de 5000 y 10000 y su departamento--
+--25. Mostrar los datos de los empleados cuyo commission_pct es nulo, tienen un salario en el rango de 5000 y 10000 y su departamento--
