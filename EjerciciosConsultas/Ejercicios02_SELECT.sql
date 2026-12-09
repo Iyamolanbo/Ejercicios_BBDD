@@ -129,13 +129,18 @@ FROM EMPLOYEES
 WHERE COMMISSION_PCT LIKE 0.2;
 
 
---16.	Mostrar las columnas de jobs donde el salario m?nimo es mayor que 10000--
+--16.	Mostrar las columnas de jobs donde el salario mínimo es mayor que 10000--
+SELECT
+    JOB_ID
+FROM EMPLOYEES
+GROUP BY JOB_ID
+HAVING MIN(SALARY) > 10000;
 
 
 --17.	Mostrar first_name y hire_Date de los empleados que son IT Programmer IT_PROG o Sales Man SA_MAN--
 
 
---18.	Mostrar empleados que ingresaron despu?s del 1? de enero de 2008--
+--18.	Mostrar empleados que ingresaron después del 10 de enero de 2008--
 
 
 --19.	Mostrar los detalles de los empleados con id 150 o 160--
