@@ -121,6 +121,12 @@ WHERE (JOB_ID IN ('SA_REP', 'ST_CLERK')) AND SALARY NOT IN (2500, 3500, 7000);
 
 
 --15.	Mostrar el apellido, el salario y la comisi?n de todos los empleados cuyo importe de comisi?n sea del 20%--
+SELECT
+    LAST_NAME,
+    SALARY,
+    COMMISSION_PCT
+FROM EMPLOYEES
+WHERE COMMISSION_PCT LIKE 0.2;
 
 
 --16.	Mostrar las columnas de jobs donde el salario m?nimo es mayor que 10000--
