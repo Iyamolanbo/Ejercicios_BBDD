@@ -176,6 +176,9 @@ WHERE MAX_SALARY BETWEEN 10000 AND 20000;
 
 
 --22. Mostrar los detalles de los jobs en orden descendente por title--
+SELECT *
+FROM JOBS
+ORDER BY JOB_TITLE DESC;
 
 
 --23. Mostrar el nombre completo de los empleados cuyo first_name o last_name comience con A--
