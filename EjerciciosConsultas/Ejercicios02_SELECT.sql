@@ -146,6 +146,9 @@ WHERE JOB_ID IN ('IT_PROG', 'SA_MAN');
 
 
 --18. Mostrar empleados que ingresaron después del 10 de enero de 2008--
+SELECT *
+FROM EMPLOYEES
+WHERE HIRE_DATE > '10/01/2008';
 
 
 --19. Mostrar los detalles de los empleados con id 150 o 160--
