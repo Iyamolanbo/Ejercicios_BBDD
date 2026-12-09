@@ -110,7 +110,7 @@ FROM EMPLOYEES
 WHERE LAST_NAME LIKE '_e%' OR LAST_NAME LIKE 'E%' OR LAST_NAME LIKE '%e'; 
 
 
-/**14.	Muestre el apellido, el trabajo y el salario de todos los empleados cuyo trabajo (job_id) sea el de un representante de ventas o el de un dependiente
+/**14. Muestre el apellido, el trabajo y el salario de todos los empleados cuyo trabajo (job_id) sea el de un representante de ventas o el de un dependiente
 ('SA_REP' o 'ST_CLERK'), y cuyo salario no sea igual a 2500, 3500 o 7000*/
 SELECT
     LAST_NAME,
@@ -120,7 +120,7 @@ FROM EMPLOYEES
 WHERE (JOB_ID IN ('SA_REP', 'ST_CLERK')) AND SALARY NOT IN (2500, 3500, 7000);
 
 
---15.	Mostrar el apellido, el salario y la comisi?n de todos los empleados cuyo importe de comisi?n sea del 20%--
+--15. Mostrar el apellido, el salario y la comisi?n de todos los empleados cuyo importe de comisi?n sea del 20%--
 SELECT
     LAST_NAME,
     SALARY,
@@ -129,7 +129,7 @@ FROM EMPLOYEES
 WHERE COMMISSION_PCT LIKE 0.2;
 
 
---16.	Mostrar las columnas de jobs donde el salario mínimo es mayor que 10000--
+--16. Mostrar las columnas de jobs donde el salario mínimo es mayor que 10000--
 SELECT
     JOB_ID
 FROM EMPLOYEES
@@ -137,13 +137,18 @@ GROUP BY JOB_ID
 HAVING MIN(SALARY) > 10000;
 
 
---17.	Mostrar first_name y hire_Date de los empleados que son IT Programmer IT_PROG o Sales Man SA_MAN--
+--17. Mostrar first_name y hire_Date de los empleados que son IT Programmer IT_PROG o Sales Man SA_MAN--
+SELECT
+    FIRST_NAME,
+    HIRE_DATE
+FROM EMPLOYEES
+WHERE JOB_ID IN ('IT_PROG', 'SA_MAN');
 
 
---18.	Mostrar empleados que ingresaron después del 10 de enero de 2008--
+--18. Mostrar empleados que ingresaron después del 10 de enero de 2008--
 
 
---19.	Mostrar los detalles de los empleados con id 150 o 160--
+--19. Mostrar los detalles de los empleados con id 150 o 160--
 
 
 --20.	Mostrar first_name, salary, commission_pct y hire_date de los empleados con salario menor a 10000--
