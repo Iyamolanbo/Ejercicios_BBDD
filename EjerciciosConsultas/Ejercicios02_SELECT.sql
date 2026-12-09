@@ -189,6 +189,12 @@ WHERE (FIRST_NAME LIKE 'A%') OR (LAST_NAME LIKE 'A%');
 
 
 --24. Mostrar los datos de los nombres de departamentos que contienen una m--
+SELECT *
+FROM DEPARTMENTS
+WHERE (DEPARTMENT_NAME LIKE 'M%') OR (DEPARTMENT_NAME LIKE '%m') OR (DEPARTMENT_NAME LIKE '%m%');
 
 
 --25. Mostrar los datos de los empleados cuyo commission_pct es nulo, tienen un salario en el rango de 5000 y 10000 y su departamento--
+SELECT *
+FROM EMPLOYEES
+WHERE (COMMISSION_PCT IS NULL) AND (SALARY BETWEEN 5000 AND 10000);
