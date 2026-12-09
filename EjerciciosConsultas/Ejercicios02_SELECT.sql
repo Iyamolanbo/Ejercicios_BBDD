@@ -182,6 +182,10 @@ ORDER BY JOB_TITLE DESC;
 
 
 --23. Mostrar el nombre completo de los empleados cuyo first_name o last_name comience con A--
+SELECT
+    FIRST_NAME || ' ' || LAST_NAME AS "NOMBRE COMPLETO"
+FROM EMPLOYEES
+WHERE (FIRST_NAME LIKE 'A%') OR (LAST_NAME LIKE 'A%');
 
 
 --24. Mostrar los datos de los nombres de departamentos que contienen una m--
