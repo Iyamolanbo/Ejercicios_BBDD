@@ -158,6 +158,13 @@ WHERE EMPLOYEE_ID IN (150, 160);
 
 
 --20. Mostrar first_name, salary, commission_pct y hire_date de los empleados con salario menor a 10000--
+SELECT
+    FIRST_NAME,
+    SALARY,
+    COMMISSION_PCT,
+    HIRE_DATE
+FROM EMPLOYEES
+WHERE SALARY < 10000;
 
 
 --21. Mostrar job_title, la diferencia entre el salario m?nimo y m?ximo para los jobs con max_salary en el rango de 10000 a 20000--
