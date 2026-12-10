@@ -8,6 +8,11 @@ DESCRIPCIÓN: EJERCICIOS DE CONSULTAS SELECT NIVEL AVANZADO
 /**1. 1. Email Corporativo Personalizado: En la tabla EMPLOYEES, muestra el apellido, el correo original (email) y una columna calculada llamada 
 "Email Corporativo Completo" que genere el correo en minúsculas con la estructura "inicial_nombre.apellido@empresa.com" (por ejemplo, para Steven King 
 debe ser s.king@empresa.com)*/
+SELECT
+    LAST_NAME,
+    EMAIL,
+    LOWER(SUBSTR(FIRST_NAME, 0, 1) || '.' || LAST_NAME || '@EMPRESA.COM' ) AS "EMAIL CORPORATIVO COMPLETO"
+FROM EMPLOYEES;
 
 
 
