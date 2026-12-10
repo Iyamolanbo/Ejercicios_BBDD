@@ -15,10 +15,13 @@ SELECT
 FROM EMPLOYEES;
 
 
-
 /**2. Filtro Posicional de Caracteres: Selecciona los empleados de EMPLOYEES cuyo apellido tenga al menos 6 letras de longitud y cuya tercera letra 
-sea una 'a' o una 'e'. Muestra el apellido, la longitud del apellido y la posición de la primera aparición de la letra 'e' (sin importar si es mayúscula o minúscula)*/
-
+sea una 'a' o una 'e'. Muestra el apellido y la longitud del apellido*/
+SELECT
+    LAST_NAME,
+    LENGTH(LAST_NAME) AS "LONGITUD DEL APELLIDO"
+FROM EMPLOYEES
+WHERE (LENGTH(LAST_NAME) >= 6) AND ((SUBSTR(LAST_NAME, 3, 1) = 'a') OR (SUBSTR(LAST_NAME, 3, 1) = 'e'));
 
 
 /**3. Antigüedad y Día de Fichaje: Muestra el apellido de los empleados, el día de la semana en el que fueron contratados (en texto, ej. VIERNES) y los meses 
