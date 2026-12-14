@@ -3,4 +3,14 @@ SELECT SYSDATE AS "FECHA"
 FROM DUAL;
 
 
+/**2. El departamento de recursos humanos necesita un informe para mostrar el número de empleado, el apellido, el salario y
+el salario aumentados en un 10.5% (expresado como un número entero) para cada empleado. Etiquetar la columna Nuevo salario*/
+SELECT
+    EMPLOYEE_ID,
+    LAST_NAME,
+    SALARY,
+    TRUNC(SALARY*1.05) AS "NUEVO SALARIO"
+FROM EMPLOYEES;
+
+
 
