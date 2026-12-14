@@ -22,3 +22,13 @@ SELECT
 FROM EMPLOYEES;
 
 
+--4. Modifique la consulta anterior para agregar una columna que resta el salario antiguo del nuevo salario. Nombrar la columna como Incremento--
+SELECT
+    EMPLOYEE_ID,
+    LAST_NAME,
+    SALARY,
+    TRUNC(SALARY*1.6) AS "NUEVO SALARIO",
+    TRUNC(SALARY*1.6) - SALARY AS "INCREMENTO"
+FROM EMPLOYEES;
+
+
