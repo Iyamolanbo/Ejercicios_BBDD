@@ -13,4 +13,12 @@ SELECT
 FROM EMPLOYEES;
 
 
+--3. Ejecuta la consulta anterior, pero con un incremento de salario del 16%--
+SELECT
+    EMPLOYEE_ID,
+    LAST_NAME,
+    SALARY,
+    TRUNC(SALARY*1.6) AS "NUEVO SALARIO"
+FROM EMPLOYEES;
+
 
