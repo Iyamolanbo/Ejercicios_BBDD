@@ -32,3 +32,15 @@ SELECT
 FROM EMPLOYEES;
 
 
+/**5. Escribe una consulta que muestre el apellido (con la primera letra en mayúscula y todas las demás letras en minúscula) y 
+la longitud del apellido de todos los empleados cuyo nombre comience con las letras J, A o M. Dé a cada columna una etiqueta apropiada.
+Ordene los resultados por los apellidos de los empleados.*/
+SELECT
+    FIRST_NAME,
+    INITCAP(LAST_NAME),
+    LENGTH(LAST_NAME) AS "LONGITUD APELLIDO"
+FROM EMPLOYEES
+WHERE FIRST_NAME LIKE 'J%' OR FIRST_NAME LIKE 'A%' OR FIRST_NAME LIKE 'M%'
+ORDER BY LAST_NAME ASC;
+
+
