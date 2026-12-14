@@ -44,3 +44,34 @@ WHERE FIRST_NAME LIKE 'J%' OR FIRST_NAME LIKE 'A%' OR FIRST_NAME LIKE 'M%'
 ORDER BY LAST_NAME ASC;
 
 
+/**6. El departamento de Recursos Humanos desea encontrar la duración del empleo para cada empleado. Para cada empleado, muestre el apellido
+y calcule el número de meses entre el día de hoy y la fecha en que se contrató al empleado. Etiquete la columna Meses Trabajados. Ordena tus
+resultados por el número de meses empleados. Redondee el número de meses hasta el número entero más cercano. Nota: Sus resultados serán diferentes*/
+SELECT
+    LAST_NAME,
+    CEIL(MONTHS_BETWEEN(SYSDATE, HIRE_DATE)) AS "MESES TRABAJADOS"
+FROM EMPLOYEES
+ORDER BY CEIL(MONTHS_BETWEEN(SYSDATE, HIRE_DATE)) DESC;
+
+
+/**7. Escriba la consulta que debe mostrar el apellido con la primera letra en mayúsuculas y en otra columna la longitud de dicho apellido. Se 
+soicitará al usuario por pantalla la primera letra por la que comienza el apellido. Por ejemplo, si el usuario ingresa H (en mayúscula) cuando 
+se le solicita una letra, la salida debe mostrar (filtrar) a todos los empleados cuyo apellido comienza con la letra "M"*/
+SELECT
+    INITCAP(LAST_NAME) AS "APELLIDO",
+    LENGTH(LAST_NAME) AS "LONGITUD DEL APELLIDO"
+FROM EMPLOYEES
+WHERE LAST_NAME LIKE UPPER('&APELLIDO%');
+
+
+/**8. Cree una consulta para mostrar el apellido y el salario de todos los empleados. Formatee el salario con 15 caracteres de longitud, 
+con el símbolo € a la izquierda. Etiqueta la columna SALARIO*
+
+
+/**9. Cree una consulta que muestre los primeros ocho caracteres de los apellidos de los empleados e indique los montos de sus salarios con asteriscos.
+Cada asterisco significa mil dólares. Ordene los datos en orden descendente de salario. Etiquete la columna EMPLEADOS_Y_SALARIOS*/
+
+
+/**10. Cree una consulta para mostrar el apellido y el número de semanas trabajadas para todos los empleados en el departamento 90. Etiquete el número
+de semanas de la columna como TRABAJADAS. Truncar el valor de la cantidad de semanas a 0 decimales. Muestre los registros en orden descendente del número
+de semanas trabajadas del empleado*/
