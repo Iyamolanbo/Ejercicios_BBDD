@@ -65,8 +65,12 @@ WHERE LAST_NAME LIKE UPPER('&APELLIDO%');
 
 
 /**8. Cree una consulta para mostrar el apellido y el salario de todos los empleados. Formatee el salario con 15 caracteres de longitud, 
-con el símbolo € a la izquierda. Etiqueta la columna SALARIO*
-
+con el símbolo € a la izquierda. Etiqueta la columna SALARIO*/
+SELECT
+    LAST_NAME,
+    LPAD(SALARY, '15', '€') AS "SALARIO"
+FROM EMPLOYEES;
+    
 
 /**9. Cree una consulta que muestre los primeros ocho caracteres de los apellidos de los empleados e indique los montos de sus salarios con asteriscos.
 Cada asterisco significa mil dólares. Ordene los datos en orden descendente de salario. Etiquete la columna EMPLEADOS_Y_SALARIOS*/
