@@ -74,6 +74,11 @@ FROM EMPLOYEES;
 
 /**9. Cree una consulta que muestre los primeros ocho caracteres de los apellidos de los empleados e indique los montos de sus salarios con asteriscos.
 Cada asterisco significa mil dólares. Ordene los datos en orden descendente de salario. Etiquete la columna EMPLEADOS_Y_SALARIOS*/
+SELECT
+    SUBSTR(LAST_NAME, 1, 3),
+    SALARY,
+    RPAD('*', TRUNC(SALARY/1000), '*') AS "EMPLEADOS_Y_SALARIOS"
+FROM EMPLOYEES;
 
 
 /**10. Cree una consulta para mostrar el apellido y el número de semanas trabajadas para todos los empleados en el departamento 90. Etiquete el número
