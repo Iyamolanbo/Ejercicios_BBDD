@@ -72,15 +72,23 @@ SELECT
 FROM EMPLOYEES;
     
 
-/**9. Cree una consulta que muestre los primeros ocho caracteres de los apellidos de los empleados e indique los montos de sus salarios con asteriscos.
+/**9. Cree una consulta que muestre los primeros tres caracteres de los apellidos de los empleados e indique los montos de sus salarios con asteriscos.
 Cada asterisco significa mil dólares. Ordene los datos en orden descendente de salario. Etiquete la columna EMPLEADOS_Y_SALARIOS*/
 SELECT
-    SUBSTR(LAST_NAME, 1, 3),
-    SALARY,
+    SUBSTR(LAST_NAME, 1, 3) || '_' ||
     RPAD('*', TRUNC(SALARY/1000), '*') AS "EMPLEADOS_Y_SALARIOS"
-FROM EMPLOYEES;
+FROM EMPLOYEES
+ORDER BY SALARY DESC;
 
 
 /**10. Cree una consulta para mostrar el apellido y el número de semanas trabajadas para todos los empleados en el departamento 90. Etiquete el número
 de semanas de la columna como TRABAJADAS. Truncar el valor de la cantidad de semanas a 0 decimales. Muestre los registros en orden descendente del número
 de semanas trabajadas del empleado*/
+SELECT
+    LAST_NAME,
+    (TRUNC(MONTHS_BETWEEN(SYSDATE, HIRE_DATE))*4) AS "TRABAJADAS"
+FROM EMPLOYEES
+WHERE DEPARTMENT_ID = 90
+ORDER BY (TRUNC(MONTHS_BETWEEN(SYSDATE, HIRE_DATE))*4) DESC;
+    
+    
